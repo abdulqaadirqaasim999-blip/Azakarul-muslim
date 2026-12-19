@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f513d">
+<title>Azakarul Muslim | أذكار المسلم</title>
+<style>
+:root{
+  --green:#0f513d;--green2:#176b50;--gold:#d8b76a;--cream:#f7f8f3;
+  --ink:#1d2b25;--muted:#66756d;--card:#fff;--line:#e5ebe5;
+  --welcome-bg:#e8f1e9;--welcome-line:#d8e6da;--pill:#edf3ee;--reset:#edf1ed
+}
+body.dark{
+  --cream:#0e1714;--ink:#e7f0ec;--muted:#9ab0a6;--card:#15221d;
+  --line:#243830;--welcome-bg:#182b24;--welcome-line:#284238;
+  --pill:#1d3129;--reset:#21352d
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial, sans-serif;transition:background .2s,color .2s}
+header{background:linear-gradient(135deg,#0b3d30,#176b50);color:white;padding:25px 18px 32px;text-align:center;position:relative}
+.brand{font-size:13px;letter-spacing:2px;color:#e6d29d}.logo{font-size:35px;margin:8px 0}.subtitle{color:#e4eee8;font-size:14px}
+.topbar-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.topbar-controls select,.topbar-controls button{
+  border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.14);
+  color:white;padding:7px 12px;border-radius:999px;font-size:13px;cursor:pointer
+}
+.topbar-controls select option{color:#1d2b25;background:white}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(14px,calc((100% - 900px)/2));background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+nav button{border:0;background:var(--pill);color:var(--green);padding:10px 14px;border-radius:20px;white-space:nowrap;font-weight:600;cursor:pointer}
+body.dark nav button{color:#bfe3d4}
+nav button.active{background:var(--green);color:white}
+main{max-width:900px;margin:24px auto;padding:0 15px 40px}
+.welcome{background:var(--welcome-bg);border:1px solid var(--welcome-line);border-radius:16px;padding:18px;margin-bottom:18px}
+.welcome h2{margin:0 0 7px;color:var(--green)}.welcome p{margin:0;color:var(--muted);line-height:1.6}
+body.dark .welcome h2{color:#8fd3b7}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 2px 12px;flex-wrap:wrap}
+.section-title h2{font-size:20px;margin:0;color:var(--green)}
+body.dark .section-title h2{color:#8fd3b7}
+.search-row{display:flex;gap:10px;margin:0 0 14px}
+.search-row input{
+  flex:1;padding:11px 14px;border:1px solid var(--line);border-radius:12px;
+  background:var(--card);color:var(--ink);font:inherit
+}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 3px 12px #163d2b0a}
+.arabic{font-family:"Times New Roman",serif;font-size:27px;line-height:1.9;text-align:right;direction:rtl;color:#183f30;margin:4px 0 12px}
+body.dark .arabic{color:#d8f3e7}
+.translit{font-size:13px;font-style:italic;color:var(--muted);margin:4px 0}
+.translation{color:var(--ink);line-height:1.6;margin:8px 0}
+.translation-sub{color:var(--muted);font-size:14px;line-height:1.5;margin:4px 0}
+.reference{font-size:12px;color:var(--muted)}
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.count{font-weight:bold;color:var(--green);margin-right:auto}
+body.dark .count{color:#8fd3b7}
+button{font:inherit}.count-btn,.reset-btn,.primary{border:0;border-radius:11px;padding:11px 16px;cursor:pointer;font-weight:700}
+.count-btn,.primary{background:var(--green);color:white}.count-btn:active{transform:scale(.97)}
+.reset-btn{background:var(--reset);color:var(--muted)}
+.big-count{font-size:54px;color:var(--green);font-weight:700;text-align:center;margin:12px}
+body.dark .big-count{color:#8fd3b7}
+.tasbeeh-box{text-align:center;padding:25px}.tasbeeh-box .arabic{text-align:center}
+select{padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+footer{text-align:center;color:var(--muted);padding:24px;font-size:13px;line-height:1.7}
+.hidden{display:none}.empty{padding:25px;text-align:center;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;padding:3px 8px;border-radius:999px;background:var(--pill);color:var(--green);font-weight:700}
+body.dark .badge{color:#9fd8c0}
+@media(max-width:520px){header{padding-top:20px}.logo{font-size:29px}.arabic{font-size:24px}.card{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">DAILY REMEMBRANCE OF ALLAH</div>
+  <div class="logo">أَذْكَارُ الْمُسْلِمِ</div>
+  <h1 style="margin:4px 0 8px;font-size:25px">Azakarul Muslim</h1>
+  <div class="subtitle">Your daily companion for Dhikr and Du'a</div>
+  <div class="topbar-controls">
+    <select id="lang-select" aria-label="Translation language">
+      <option value="en">English (Primary)</option>
+      <option value="om">Afaan Oromo (Primary)</option>
+      <option value="am">Amharic / አማርኛ (Primary)</option>
+      <option value="all">All 3 Languages</option>
+    </select>
+    <button type="button" id="theme-toggle">Dark Mode</button>
+    <button type="button" id="reset-all-btn">Reset Daily Counts</button>
+  </div>
+</header>
+<nav aria-label="Main navigation">
+  <button class="active" data-page="home">Home</button>
+  <button data-page="morning">Morning</button>
+  <button data-page="evening">Evening</button>
+  <button data-page="salah">After Salah</button>
+  <button data-page="duas">Duas</button>
+  <button data-page="tasbeeh">Tasbeeh</button>
+</nav>
+<main>
+  <section id="home" class="page">
+    <div class="welcome">
+      <h2>بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</h2>
+      <p id="home-verse">“Surely in the remembrance of Allah do hearts find comfort.” — Qur'an 13:28</p>
+    </div>
+    <div class="section-title"><h2>Welcome</h2><span class="badge" id="progress-summary">0 / 0 completed</span></div>
+    <div class="card">
+      <p>Assalamu Alaikum! Welcome to <strong>Azakarul Muslim</strong>. Use this website to read daily authentic remembrances in English, Afaan Oromo, and Amharic, make Du'a, and keep track of your Tasbeeh.</p>
+      <p class="reference">Switch languages in the header, search any Dhikr, or pick a section from the menu above.</p>
+    </div>
+    <div class="section-title"><h2>Daily reminders</h2></div>
+    <div class="card" id="home-reminder"></div>
+  </section>
+
+  <section id="morning" class="page hidden">
+    <div class="section-title"><h2>أذكار الصباح · Morning Adhkar</h2><span class="reference">Read after Fajr</span></div>
+    <div class="search-row"><input type="search" class="dhikr-search" data-target="morning" placeholder="Search morning adhkar (Arabic, English, Oromo, Amharic)..."></div>
+    <div id="morning-list"></div>
+  </section>
+
+  <section id="evening" class="page hidden">
+    <div class="section-title"><h2>أذكار المساء · Evening Adhkar</h2><span class="reference">Read in the evening</span></div>
+    <div class="search-row"><input type="search" class="dhikr-search" data-target="evening" placeholder="Search evening adhkar..."></div>
+    <div id="evening-list"></div>
+  </section>
+
+  <section id="salah" class="page hidden">
+    <div class="section-title"><h2>أذكار بعد الصلاة · After Salah</h2></div>
+    <div class="search-row"><input type="search" class="dhikr-search" data-target="salah" placeholder="Search after-Salah adhkar..."></div>
+    <div id="salah-list"></div>
+  </section>
+
+  <section id="duas" class="page hidden">
+    <div class="section-title"><h2>الأدعية اليومية · Daily Duas</h2></div>
+    <div class="search-row"><input type="search" class="dhikr-search" data-target="duas" placeholder="Search daily duas..."></div>
+    <div id="duas-list"></div>
+  </section>
+
+  <section id="tasbeeh" class="page hidden">
+    <div class="section-title"><h2>المسبحة الإلكترونية · Digital Tasbeeh</h2></div>
+    <div class="card tasbeeh-box">
+      <select id="tasbeeh-choice" aria-label="Choose dhikr">
+        <option value="سُبْحَانَ اللَّهِ">سُبْحَانَ اللَّهِ — SubhanAllah</option>
+        <option value="الْحَمْدُ لِلَّهِ">الْحَمْدُ لِلَّهِ — Alhamdulillah</option>
+        <option value="اللَّهُ أَكْبَرُ">اللَّهُ أَكْبَرُ — Allahu Akbar</option>
+        <option value="أَسْتَغْفِرُ اللَّهَ">أَسْتَغْفِرُ اللَّهَ — Astaghfirullah</option>
+        <option value="لَا إِلَٰهَ إِلَّا اللَّهُ">لَا إِلَٰهَ إِلَّا اللَّهُ — La ilaha illa Allah</option>
+      </select>
+      <div class="arabic" id="tasbeeh-arabic">سُبْحَانَ اللَّهِ</div>
+      <div class="big-count" id="tasbeeh-count">0</div>
+      <button class="count-btn" id="tasbeeh-add" style="font-size:18px;padding:16px 35px">Count +</button>
+      <div style="margin-top:15px"><button class="reset-btn" id="tasbeeh-reset">Reset counter</button></div>
+      <p class="reference">Your count is saved on this device.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  Azakarul Muslim · أذكار المسلم<br>
+  May Allah keep our tongues moist with His remembrance. آمين<br>
+  Project prepared By Abdulkadir Al Oromii
+</footer>
+
+<script>
+const verses = {
+  en: "“Surely in the remembrance of Allah do hearts find comfort.” — Qur'an 13:28",
+  om: "“Dhugumaan yaadannaa Rabbiitiin onneen ni tasgabboofti.” — Qur'aana 13:28",
+  am: "“እወ! በአላህ መታሰብ ልቦች ይረጋጋሉ።” — ቁርአን 13:28"
+};
+
+const adhkar = {
+  morning:[
+    {
+      a:"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",
+      t:"Asbahna wa asbahal-mulku lillah...",
+      en:"We have entered the morning and the dominion belongs to Allah. All praise is for Allah. There is no god worthy of worship except Allah alone, without partner.",
+      om:"Ganeeffanne; mootummaanis kan Rabbiiti ta'e. Faaruun hundi kan Rabbiiti. Rabbi malee gabbaramaan haqaa hin jiru, kophaa isaati, hiriyyaas hin qabu.",
+      am:"አነጋን፤ ንግሥናውም የአላህ ሆነ። ምስጋና ሁሉ ለአላህ ነው። ከአላህ በስተቀር በእውነት የሚመለክ አምላክ የለም፤ አንድነቱን የጠራ ነው፣ ተጋሪም የለውም።",
+      r:"Morning remembrance",n:1
+    },
+    {
+      a:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+      t:"SubhanAllahi wa bihamdihi",
+      en:"Glory and praise be to Allah.",
+      om:"Qulqullinniifi faaruun kan Rabbiiti.",
+      am:"ጥራትና ምስጋና ለአላህ ይገባው።",
+      r:"Sahih Muslim 2692",n:100
+    },
+    {
+      a:"اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ",
+      t:"Allahumma bika asbahna wa bika amsayna...",
+      en:"O Allah, by You we reach the morning, by You we reach the evening, by You we live and die, and to You is the resurrection.",
+      om:"Yaa Rabbii, siini ganeeffanna, siini galgalleffanna, siini jiraanna, siiniis duuna, ka'umsiis gara keeti.",
+      am:"አላህ ሆይ! በአንተ አነጋን፣ በአንተም አመሸን፣ በአንተ እንኖራለን፣ በአንተም እንሞታለን፣ መነሳቱም ወደ አንተ ነው።",
+      r:"Jami at-Tirmidhi 3391",n:1
+    }
+  ],
+  evening:[
+    {
+      a:"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",
+      t:"Amsayna wa amsal-mulku lillah...",
+      en:"We have entered the evening and the dominion belongs to Allah. All praise is for Allah. There is no god worthy of worship except Allah alone, without partner.",
+      om:"Galgalleffanne; mootummaanis kan Rabbiiti ta'e. Faaruun hundi kan Rabbiiti. Rabbi malee gabbaramaan haqaa hin jiru.",
+      am:"አመሸን፤ ንግሥናውም የአላህ ሆነ። ምስጋና ሁሉ ለአላህ ነው። ከአላህ በስተቀር በእውነት የሚመለክ አምላክ የለም።",
+      r:"Evening remembrance",n:1
+    },
+    {
+      a:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+      t:"SubhanAllahi wa bihamdihi",
+      en:"Glory and praise be to Allah.",
+      om:"Qulqullinniifi faaruun kan Rabbiiti.",
+      am:"ጥራትና ምስጋና ለአላህ ይገባው።",
+      r:"Sahih Muslim 2692",n:100
+    },
+    {
+      a:"اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ",
+      t:"Allahumma bika amsayna wa bika asbahna...",
+      en:"O Allah, by You we reach the evening, by You we reach the morning, by You we live and die, and to You is the final return.",
+      om:"Yaa Rabbii, siini galgalleffanna, siini ganeeffanna, siini jiraanna, siiniis duuna, deebiinis gara keeti.",
+      am:"አላህ ሆይ! በአንተ አመሸን፣ በአንተም አነጋን፣ በአንተ እንኖራለን፣ በአንተም እንሞታለን፣ መመለሻውም ወደ አንተ ነው።",
+      r:"Jami at-Tirmidhi 3391",n:1
+    }
+  ],
+  salah:[
+    {
+      a:"أَسْتَغْفِرُ اللَّهَ",
+      t:"Astaghfirullah",
+      en:"I ask Allah for forgiveness.",
+      om:"Rabbiin araarama nan kadhadha.",
+      am:"አላህን ምህረት እጠይቃለሁ።",
+      r:"Say three times after the obligatory prayer · Sahih Muslim 591",n:3
+    },
+    {
+      a:"اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
+      t:"Allahumma antas-salam...",
+      en:"O Allah, You are Peace and from You comes peace. Blessed are You, Owner of majesty and honour.",
+      om:"Yaa Rabbii, Ati nagaya; nagaynis sirraa argama. Yaa abbaa ulfinaafi kabajaa, ati ni toltte.",
+      am:"አላህ ሆይ! አንተ ሰላም ነህ፣ ሰላምም ከአንተ ነው። የግርማና የክብር ባለቤት ሆይ! ተባረክ።",
+      r:"Sahih Muslim 591",n:1
+    },
+    {
+      a:"سُبْحَانَ اللَّهِ",
+      t:"SubhanAllah",
+      en:"Glory be to Allah.",
+      om:"Rabbiin qulqullaa'e.",
+      am:"አላህ ከጉድለት ሁሉ የጠራ ነው።",
+      r:"Say 33 times",n:33
+    },
+    {
+      a:"الْحَمْدُ لِلَّهِ",
+      t:"Alhamdulillah",
+      en:"All praise is for Allah.",
+      om:"Faaruun hundi kan Rabbiiti.",
+      am:"ምስጋና ሁሉ ለአላህ ነው።",
+      r:"Say 33 times",n:33
+    },
+    {
+      a:"اللَّهُ أَكْبَرُ",
+      t:"Allahu Akbar",
+      en:"Allah is the Greatest.",
+      om:"Rabbiin hundaa oli.",
+      am:"አላህ ከሁሉም በላይ ታላቅ ነው።",
+      r:"Say 33 times, then complete one hundred with the Tahlil · Sahih Muslim 597",n:33
+    },
+    {
+      a:"لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+      t:"La ilaha illallahu wahdahu la sharika lah...",
+      en:"There is no god worthy of worship except Allah alone, with no partner. His is the dominion and His is the praise, and He is over all things capable.",
+      om:"Rabbi malee gabbaramaan haqaa hin jiru, kophaa isaati. Mootummaafi faaruun isaa ti, inni waan hunda irratti danda'aadha.",
+      am:"ከአላህ በስተቀር በእውነት የሚመለክ አምላክ የለም፣ ብቻውን ነው። ንግሥናውና ምስጋናው የእርሱ ነው፣ እርሱም በሁሉም ነገር ላይ ቻይ ነው።",
+      r:"Complete the count to 100 · Sahih Muslim 597",n:1
+    }
+  ],
+  duas:[
+    {
+      a:"رَبِّ زِدْنِي عِلْمًا",
+      t:"Rabbi zidni 'ilma",
+      en:"My Lord, increase me in knowledge.",
+      om:"Yaa Rabbii koo, beekumsa naaf dabali.",
+      am:"ጌታዬ ሆይ! እውቀትን ጨምርልኝ።",
+      r:"Qur'an 20:114",n:1
+    },
+    {
+      a:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+      t:"Rabbana atina fid-dunya hasanatan...",
+      en:"Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",
+      om:"Yaa Rabbii keenya, addunyaa irratti gaarii nuuf kenni, aakhiraa irrattis gaarii nuuf kenni, adaba ibiddaatis nu eegi.",
+      am:"ጌታችን ሆይ! በቅርቢቱ ዓለም መልካምን ስጠን፣ በመጨረሻይቱም ዓለም መልካምን ስጠን፣ ከእሳት ቅጣትም ጠብቀን።",
+      r:"Qur'an 2:201",n:1
+    },
+    {
+      a:"اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَعَافِنِي وَارْزُقْنِي",
+      t:"Allahummaghfir li warhamni wahdini wa 'afini warzuqni",
+      en:"O Allah, forgive me, have mercy on me, guide me, grant me well-being, and provide for me.",
+      om:"Yaa Rabbii, naaf araarami, naaf rahmata godhi, na qajeelchi, fayyaa naaf kenni, rizqiis naaf kenni.",
+      am:"አላህ ሆይ! ማረኝ፣ እዘንልኝ፣ ምራኝ፣ ደህንነትን ስጠኝ፣ ሲሳይንም ስጠኝ።",
+      r:"Sahih Muslim 2697",n:1
+    }
+  ]
+};
+
+const labels = { en: "English", om: "Afaan Oromo", am: "Amharic / አማርኛ" };
+let lang = localStorage.getItem("azm-lang") || "en";
+const langSelect = document.getElementById("lang-select");
+langSelect.value = lang;
+
+function formatTranslations(item) {
+  if (lang === "all") {
+    return `
+      <p class="translation"><strong>EN:</strong> ${item.en}</p>
+      <p class="translation-sub"><strong>OM:</strong> ${item.om}</p>
+      <p class="translation-sub"><strong>AM:</strong> ${item.am}</p>
+    `;
+  }
+  const primary = item[lang] || item.en;
+  const order = ["en", "om", "am"].filter(l => l !== lang);
+  return `
+    <p class="translation"><strong>${labels[lang]}:</strong> ${primary}</p>
+    <p class="translation-sub">${order.map(l => `<strong>${l.toUpperCase()}:</strong> ${item[l]}`).join(" · ")}</p>
+  `;
+}
+
+function renderReminder() {
+  const item = adhkar.morning[1];
+  document.getElementById("home-reminder").innerHTML = `
+    <div class="arabic">${item.a}</div>
+    <div class="translit">${item.t}</div>
+    ${formatTranslations(item)}
+    <span class="reference">A beautiful remembrance to say often.</span>
+  `;
+}
+
+function renderList(key, id, query = "") {
+  const root = document.getElementById(id);
+  const q = query.trim().toLowerCase();
+  const items = adhkar[key]
+    .map((item, i) => ({ item, i }))
+    .filter(({ item }) => !q || [item.a, item.t, item.en, item.om, item.am, item.r].some(v => v.toLowerCase().includes(q)));
+
+  if (!items.length) {
+    root.innerHTML = `<div class="empty">No matching Adhkar found.</div>`;
+    return;
+  }
+
+  root.innerHTML = items.map(({ item, i }) => `
+    <article class="card">
+      <div class="arabic" lang="ar">${item.a}</div>
+      <div class="translit">${item.t}</div>
+      ${formatTranslations(item)}
+      <div class="reference">${item.r} · Recommended repetitions: ${item.n}</div>
+      <div class="actions">
+        <span class="count" id="${key}-count-${i}">${getCount(key, i)} / ${item.n}</span>
+        <button class="count-btn" data-key="${key}" data-index="${i}">Count +</button>
+        <button class="reset-btn" data-reset="${key}" data-index="${i}">Reset</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function getCount(k, i) { return Number(localStorage.getItem(`azm-${k}-${i}`) || 0); }
+function setCount(k, i, n) {
+  const clamped = Math.max(0, Math.min(n, adhkar[k][i].n));
+  localStorage.setItem(`azm-${k}-${i}`, clamped);
+  const el = document.getElementById(`${k}-count-${i}`);
+  if (el) el.textContent = `${clamped} / ${adhkar[k][i].n}`;
+  updateSummary();
+}
+
+function updateSummary() {
+  let done = 0, total = 0;
+  Object.keys(adhkar).forEach(k => adhkar[k].forEach((item, i) => {
+    total += item.n;
+    done += getCount(k, i);
+  }));
+  document.getElementById("progress-summary").textContent = `${done} / ${total} completed`;
+}
+
+function renderAll() {
+  document.getElementById("home-verse").textContent = verses[lang] || verses.en;
+  renderReminder();
+  Object.entries({ morning: "morning-list", evening: "evening-list", salah: "salah-list", duas: "duas-list" }).forEach(([k, id]) => {
+    const input = document.querySelector(`.dhikr-search[data-target="${k}"]`);
+    renderList(k, id, input ? input.value : "");
+  });
+  updateSummary();
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button[data-key],button[data-reset]");
+  if (!b) return;
+  const k = b.dataset.key || b.dataset.reset, i = Number(b.dataset.index);
+  if (b.dataset.key) setCount(k, i, getCount(k, i) + 1);
+  else setCount(k, i, 0);
+});
+
+document.querySelectorAll(".dhikr-search").forEach(input => {
+  input.addEventListener("input", () => {
+    const k = input.dataset.target;
+    renderList(k, `${k}-list`, input.value);
+  });
+});
+
+langSelect.addEventListener("change", () => {
+  lang = langSelect.value;
+  localStorage.setItem("azm-lang", lang);
+  renderAll();
+});
+
+const themeBtn = document.getElementById("theme-toggle");
+function applyTheme(isDark) {
+  document.body.classList.toggle("dark", isDark);
+  themeBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
+  localStorage.setItem("azm-dark", isDark ? "1" : "0");
+}
+applyTheme(localStorage.getItem("azm-dark") === "1");
+themeBtn.addEventListener("click", () => applyTheme(!document.body.classList.contains("dark")));
+
+document.getElementById("reset-all-btn").addEventListener("click", () => {
+  Object.keys(adhkar).forEach(k => adhkar[k].forEach((_, i) => setCount(k, i, 0)));
+});
+
+document.querySelectorAll("nav button").forEach(btn => btn.addEventListener("click", () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("active", x === btn));
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("hidden", p.id !== btn.dataset.page));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}));
+
+let tasCount = Number(localStorage.getItem("azm-tasbeeh") || 0);
+const countEl = document.getElementById("tasbeeh-count");
+function showTas() { countEl.textContent = tasCount; localStorage.setItem("azm-tasbeeh", tasCount); }
+document.getElementById("tasbeeh-add").addEventListener("click", () => { tasCount++; showTas(); });
+document.getElementById("tasbeeh-reset").addEventListener("click", () => { tasCount = 0; showTas(); });
+document.getElementById("tasbeeh-choice").addEventListener("change", e => document.getElementById("tasbeeh-arabic").textContent = e.target.value);
+showTas();
+
+renderAll();
+</script>
+</body>
+</html>
